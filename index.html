@@ -1,0 +1,108 @@
+!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Anime.js Motion Path</title>
+
+  <style>
+    body {
+      background: #10121b;
+      color: white;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 30px 10px;
+    }
+
+    .area {
+      width: 500px;
+      height: 200px;
+      position: relative;
+      margin: 50px auto;
+      background: #1d2233;
+      border-radius: 12px;
+    }
+
+    svg {
+      width: 500px;
+      height: 200px;
+      display: block;
+    }
+
+    #caminho {
+      fill: none;
+      stroke: #00d9ff;
+      stroke-width: 3;
+    }
+
+   .bolinha {
+  position: absolute;
+  left: -15px;
+  top: -15px;
+  width: 30px;
+  height: 30px;
+  font-size: 26px;
+  background: none;
+}
+  </style>
+</head>
+
+<body>
+
+  <h1>Minha primeira animação SVG</h1>
+
+  <p>Bolinha seguindo um caminho com Anime.js</p>
+
+  <div style="overflow-x:auto">
+    <div class="area">
+
+      <svg viewBox="0 0 500 200">
+
+        <path
+          id="caminho"
+          d="M 20 100 L 120 30 L 220 170 L 320 30 L 480 100"
+        />
+
+      </svg>
+
+    <div class="bolinha">🚀</div>
+
+    </div>
+  </div>
+
+  <script type="module">
+
+    import { animate, svg } from
+      'https://esm.sh/animejs@4';
+
+    // Movimentar a bolinha pelo SVG
+    animate('.bolinha', {
+
+      ...svg.createMotionPath('#caminho'),
+
+      duration: 4000,
+
+      ease: 'linear',
+
+      loop: true
+
+    });
+
+    // Desenhar o caminho SVG
+    animate(svg.createDrawable('#caminho'), {
+
+      draw: '0 1',
+
+      duration: 4000,
+
+      ease: 'linear',
+
+      loop: true
+
+    });
+
+  </script>
+
+</body>
+</html>
